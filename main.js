@@ -2,13 +2,14 @@ const { app, BrowserWindow, shell } = require('electron');
 const path = require('path');
 
 function createWindow() {
+  const iconFile = process.platform === 'win32' ? 'icon.ico' : 'icon-512.png';
   const win = new BrowserWindow({
     width: 1366,
     height: 840,
     minWidth: 1024,
     minHeight: 680,
     title: 'Mandeep Glass & Ply — POS & Stock Suite',
-    icon: path.join(__dirname, 'icon.ico'),
+    icon: path.join(__dirname, iconFile),
     autoHideMenuBar: true,
     backgroundColor: '#0f172a',
     webPreferences: {
