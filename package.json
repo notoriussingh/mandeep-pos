@@ -1,0 +1,56 @@
+{
+  "name": "mandeep-glass-ply-pos",
+  "version": "21.0.0",
+  "description": "Mandeep Glass & Ply \u2014 Offline POS, Inventory, GST Billing & Khata Book",
+  "main": "main.js",
+  "author": "Mandeep Glass & Ply Co.",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.mandeepglassply.pos",
+    "productName": "Mandeep Glass & Ply POS",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "manifest.json",
+      "sw.js",
+      "icon.ico",
+      "icon-180.png",
+      "icon-192.png",
+      "icon-512.png"
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mandeep POS"
+    }
+  }
+}
