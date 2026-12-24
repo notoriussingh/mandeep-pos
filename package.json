@@ -1,56 +1,95 @@
 {
+
   "name": "mandeep-glass-ply-pos",
+
   "version": "21.0.0",
-  "description": "Mandeep Glass & Ply \u2014 Offline POS, Inventory, GST Billing & Khata Book",
+
+  "description": "Mandeep Glass & Ply — Offline POS, Stock, GST Billing & Khata",
+
   "main": "main.js",
-  "author": "Mandeep Glass & Ply Co.",
+
   "scripts": {
+
     "start": "electron .",
-    "dist": "electron-builder --win"
+
+    "dist": "electron-builder --win --publish never"
+
   },
+
   "devDependencies": {
-    "electron": "^32.0.0",
-    "electron-builder": "^25.1.8"
+
+    "electron": "^31.0.0",
+
+    "electron-builder": "^24.13.3"
+
   },
+
   "build": {
-    "appId": "com.mandeepglassply.pos",
-    "productName": "Mandeep Glass & Ply POS",
-    "directories": {
-      "output": "dist"
-    },
+
+    "appId": "com.mandeep.pos",
+
+    "productName": "Mandeep POS",
+
     "files": [
-      "main.js",
+
       "index.html",
+
       "manifest.json",
+
       "sw.js",
-      "icon.ico",
+
       "icon-180.png",
+
       "icon-192.png",
-      "icon-512.png"
+
+      "icon-512.png",
+
+      "icon.ico",
+
+      "main.js",
+
+      "package.json"
+
     ],
+
     "win": {
-      "icon": "icon.ico",
+
       "target": [
-        {
-          "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "portable",
-          "arch": [
-            "x64"
-          ]
-        }
-      ]
+
+        "nsis",
+
+        "portable"
+
+      ],
+
+      "icon": "icon.ico",
+
+      "artifactName": "Mandeep-POS-${version}-${arch}.${ext}"
+
     },
+
     "nsis": {
+
       "oneClick": false,
+
       "allowToChangeInstallationDirectory": true,
+
       "createDesktopShortcut": true,
+
       "createStartMenuShortcut": true,
-      "shortcutName": "Mandeep POS"
+
+      "shortcutName": "Mandeep POS",
+
+      "artifactName": "Mandeep-POS-Setup-${version}.${ext}"
+
+    },
+
+    "portable": {
+
+      "artifactName": "Mandeep-POS-Portable-${version}.${ext}"
+
     }
+
   }
+
 }
