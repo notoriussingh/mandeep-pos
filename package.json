@@ -4,6 +4,7 @@
   "description": "Mandeep Glass & Ply — Offline POS, Inventory, GST Billing & Khata Book",
   "main": "main.js",
   "author": {"name": "Mandeep Glass & Ply Co.", "email": "billa162@icloud.com"},
+  "homepage": "https://notoriussingh.github.io/mandeep-pos/",
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win --publish never",
